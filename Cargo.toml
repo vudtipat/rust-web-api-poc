@@ -4,3 +4,31 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+
+# error_handler
+anyhow = "1.0.102"
+
+# web api framework
+axum = "0.8.8"
+dotenvy = "0.15.7"
+
+# xml
+quick-xml = { version = "0.39.2", features = ["serialize"] }
+
+# http client
+reqwest = { version = "0.13.2", features = ["json"] }
+
+# serailizer
+serde = { version = "1.0.228", features = ["derive"] }
+
+# async
+tokio = {version = "1.50.0", features = ["rt-multi-thread"]}
+async-trait = "0.1.89"
+
+# loging
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"
+
+# swagger
+utoipa = "5.4.0"
+utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
