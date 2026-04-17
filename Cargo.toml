@@ -32,3 +32,11 @@ tracing-subscriber = "0.3.23"
 # swagger
 utoipa = "5.4.0"
 utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }
+serde_json = "1"
+wiremock = "0.6"
+http-body-util = "0.1"
+serial_test = "3"
