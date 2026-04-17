@@ -11,13 +11,19 @@ pub mod features;
 #[derive(OpenApi)]
 #[openapi(
     paths(
-        crate::features::countries::list_of_continents::handler::handle
+        crate::features::countries::list_of_continents::handler::handle,
+        crate::features::pokemons::list_pokemons::handler::handle
     ),
     components(
-        schemas(crate::features::countries::list_of_continents::repository::Continent)
+        schemas(
+            crate::features::countries::list_of_continents::repository::Continent,
+            crate::features::pokemons::list_pokemons::repository::Pokemon,
+            crate::features::pokemons::list_pokemons::repository::PokemonsResponse,
+        )
     ),
     tags(
-        (name = "countries", description = "Endpoints related to countries")
+        (name = "countries", description = "this is call soap api to get list of continents"),
+        (name = "pokemons", description = "this is call rest api to get list of pokemons")
     )
 )]
 pub struct ApiDoc;
@@ -39,6 +45,7 @@ async fn main() {
 
     let app = axum::Router::new()
         .merge(features::countries::routes())
+        .merge(features::pokemons::routes())
         .with_state(state)
         .merge(healthcheck::routes())
         .merge(swagger);

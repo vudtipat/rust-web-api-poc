@@ -7,6 +7,7 @@ use super::repository::{Continent, Repository};
     get,
     path = "/countries/continents",
     tag = "countries",
+    operation_id = "getContinents",
     responses(
         (status = 200, description = "List of continents", body = Vec<Continent>),
         (status = 500, description = "Internal server error"),
