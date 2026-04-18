@@ -7,23 +7,32 @@ use utoipa_swagger_ui::SwaggerUi;
 pub mod healthcheck;
 pub mod app_state;
 pub mod features;
+pub mod infrastructures;
 
 #[derive(OpenApi)]
 #[openapi(
     paths(
         crate::features::countries::list_of_continents::handler::handle,
-        crate::features::pokemons::list_pokemons::handler::handle
+        crate::features::pokemons::list_pokemons::handler::handle,
+        crate::features::sqlites::add_data::handler::handle,
+        crate::features::sqlites::get_all_data::handler::handle,
+        crate::features::sqlites::get_data_by_id::handler::handle,
+        crate::features::sqlites::update_data::handler::handle,
+        crate::features::sqlites::delete_data::handler::handle,
     ),
     components(
         schemas(
             crate::features::countries::list_of_continents::repository::Continent,
             crate::features::pokemons::list_pokemons::repository::Pokemon,
             crate::features::pokemons::list_pokemons::repository::PokemonsResponse,
+            crate::features::sqlites::DataRecord,
+            crate::features::sqlites::DataBody,
         )
     ),
     tags(
         (name = "countries", description = "this is call soap api to get list of continents"),
-        (name = "pokemons", description = "this is call rest api to get list of pokemons")
+        (name = "pokemons", description = "this is call rest api to get list of pokemons"),
+        (name = "sqlites", description = "CRUD operations on local SQLite database")
     )
 )]
 pub struct ApiDoc;
@@ -37,6 +46,8 @@ async fn main() {
 
     let state = app_state::AppState {
         http_client: reqwest::Client::new(),
+        sqlite_pool: infrastructures::database::create_database_sqlite().await.ok(),
+        postgres_pool: infrastructures::database::create_database_postgresql().await.ok(),
     };
 
 
@@ -46,6 +57,7 @@ async fn main() {
     let app = axum::Router::new()
         .merge(features::countries::routes())
         .merge(features::pokemons::routes())
+        .merge(features::sqlites::routes())
         .with_state(state)
         .merge(healthcheck::routes())
         .merge(swagger);

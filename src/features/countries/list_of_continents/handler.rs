@@ -61,7 +61,7 @@ mod tests {
         unsafe { std::env::set_var("SOAP_ENDPOINT", mock_server.uri()) };
 
         let app = list_of_continents::routes()
-            .with_state(AppState { http_client: reqwest::Client::new() });
+            .with_state(AppState { http_client: reqwest::Client::new(), sqlite_pool: None, postgres_pool: None });
 
         let response = app
             .oneshot(Request::builder().uri("/countries/continents").body(Body::empty()).unwrap())
@@ -88,7 +88,7 @@ mod tests {
         unsafe { std::env::set_var("SOAP_ENDPOINT", mock_server.uri()) };
 
         let app = list_of_continents::routes()
-            .with_state(AppState { http_client: reqwest::Client::new() });
+            .with_state(AppState { http_client: reqwest::Client::new(), sqlite_pool: None, postgres_pool: None });
 
         let response = app
             .oneshot(Request::builder().uri("/countries/continents").body(Body::empty()).unwrap())
