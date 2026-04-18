@@ -19,6 +19,11 @@ pub mod infrastructures;
         crate::features::sqlites::get_data_by_id::handler::handle,
         crate::features::sqlites::update_data::handler::handle,
         crate::features::sqlites::delete_data::handler::handle,
+        crate::features::postgres::add_data::handler::handle,
+        crate::features::postgres::get_all_data::handler::handle,
+        crate::features::postgres::get_data_by_id::handler::handle,
+        crate::features::postgres::update_data::handler::handle,
+        crate::features::postgres::delete_data::handler::handle,
     ),
     components(
         schemas(
@@ -27,12 +32,15 @@ pub mod infrastructures;
             crate::features::pokemons::list_pokemons::repository::PokemonsResponse,
             crate::features::sqlites::DataRecord,
             crate::features::sqlites::DataBody,
+            crate::features::postgres::DataRecord,
+            crate::features::postgres::DataBody,
         )
     ),
     tags(
         (name = "countries", description = "this is call soap api to get list of continents"),
         (name = "pokemons", description = "this is call rest api to get list of pokemons"),
-        (name = "sqlites", description = "CRUD operations on local SQLite database")
+        (name = "sqlites", description = "CRUD operations on local SQLite database"),
+        (name = "postgres", description = "CRUD operations on PostgreSQL database")
     )
 )]
 pub struct ApiDoc;
@@ -58,6 +66,7 @@ async fn main() {
         .merge(features::countries::routes())
         .merge(features::pokemons::routes())
         .merge(features::sqlites::routes())
+        .merge(features::postgres::routes())
         .with_state(state)
         .merge(healthcheck::routes())
         .merge(swagger);
